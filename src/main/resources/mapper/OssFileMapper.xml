@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.adw.mapper.OssFileMapper">
+
+    <resultMap id="FileResultMap" type="OssFile">
+        <id column="id" property="id" />
+        <result column="file_name" property="fileName" />
+        <result column="oss_url" property="ossUrl" />
+        <result column="oss_key" property="ossKey" />
+        <result column="file_size" property="fileSize" />
+        <result column="content_type" property="contentType" />
+        <result column="upload_time" property="uploadTime" />
+        <result column="user_id" property="userId" />
+    </resultMap>
+
+
+    <insert id="insFile" parameterType="OssFile" useGeneratedKeys="true" keyProperty="id">
+
+        insert into oss_file (file_name,oss_url,oss_key,file_size,content_type,upload_time,user_id)
+        values (#{fileName},#{ossUrl},#{ossKey},#{fileSize},#{contentType},#{uploadTime},#{userId})
+    </insert>
+
+    <select id="selectOssById" parameterType="Integer" resultMap="FileResultMap">
+        select * from oss_file where id = #{id}
+    </select>
+
+
+</mapper>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.adw.mapper.CustomersMapper">
+    <resultMap id="CustomersResultMap" type="Customers">
+        <id column="id" property="id"/>
+        <result column="customer_name" property="customerName"/>
+        <result column="contact_person" property="contactPerson"/>
+        <result column="phone" property="phone"/>
+        <result column="address" property="address"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <insert id="createCustomers" parameterType="CustomersDTO" keyProperty="id">
+
+        insert into customers (customer_name,contact_person,phone,address,status)
+        values (#{customerName}, #{contactPerson}, #{phone}, #{address}, #{status})
+    </insert>
+
+    <select id="getCustomersById" parameterType="Customers" resultMap="CustomersResultMap">
+        select * from customers where status = 1 and id = #{id}
+    </select>
+
+
+    <select id="getCustomersList" parameterType="Customers" resultMap="CustomersResultMap">
+        select * from customers
+        where status = 1
+        <if test="id != null and id != ''">
+            and id like concat('%', #{id}, '%')
+        </if>
+        <if test="customerName != null and id != ''">
+            and customer_name like concat('%',#{customerName},'%')
+        </if>
+        <if test="contactPerson != null and id != ''">
+            and contact_person like concat('%',#{contactPerson},'%')
+        </if>
+        <if test="phone != null and id != ''">
+            and phone like concat('%',#{phone},'%')
+        </if>
+        <if test="address != null and id != ''">
+            and address like concat('%',#{address},'%')
+        </if>
+        <if test="createdAt != null and id != ''">
+            and created_at like concat('%',#{createdAt},'%')
+        </if>
+        order by id desc
+        limit #{page}, #{pageSize}
+
+    </select>
+
+
+    <update id="updateCustomersById" parameterType="Customers" >
+        UPDATE customers
+        <set>
+            <if test="customersDTO.customerName != null">customer_name = #{customersDTO.customerName},</if>
+            <if test="customersDTO.contactPerson != null">contact_person = #{customersDTO.contactPerson},</if>
+            <if test="customersDTO.phone != null">phone = #{customersDTO.phone},</if>
+            <if test="customersDTO.address != null">address = #{customersDTO.address},</if>
+            <if test="customersDTO.status != null">status = #{customersDTO.status},</if>
+            <if test="customersDTO.createdAt != null">created_at = #{customersDTO.createdAt},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+</mapper>
